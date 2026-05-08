@@ -1,0 +1,55 @@
+﻿using ULMSWinFormsApp.Models;
+
+namespace ULMSWinFormsApp.Forms
+{
+    public partial class FrmCourseEnrollment : Form
+    {
+        public FrmCourseEnrollment()
+        {
+            InitializeComponent();
+        }
+
+        private void btnEnroll_Click(object sender, EventArgs e)
+        {
+            // Add basic validation
+            if (string.IsNullOrWhiteSpace(txtEnrollStudentId.Text) ||
+                string.IsNullOrWhiteSpace(txtEnrollStudentName.Text) ||
+                cmbCourse.SelectedIndex == -1 ||
+                cmbSemester.SelectedIndex == -1)
+            {
+                MessageBox.Show("Please fill all fields and select a course & semester.");
+                return;
+            }
+
+            Enrollment enrollment = new Enrollment
+            {
+                StudentId = txtEnrollStudentId.Text,
+                StudentName = txtEnrollStudentName.Text,
+                CourseName = cmbCourse.Text,
+                Semester = cmbSemester.Text
+            };
+
+            txtEnrollmentOutput.Text =
+                "Enrollment completed successfully!" + Environment.NewLine +
+                "Student ID: " + enrollment.StudentId + Environment.NewLine +
+                "Student Name: " + enrollment.StudentName + Environment.NewLine +
+                "Course: " + enrollment.CourseName + Environment.NewLine +
+                "Semester: " + enrollment.Semester;
+        }
+
+        private void btnClearEnrollment_Click(object sender, EventArgs e)
+        {
+            txtEnrollStudentId.Clear();
+            txtEnrollStudentName.Clear();
+            cmbCourse.SelectedIndex = -1;
+            cmbSemester.SelectedIndex = -1;
+            txtEnrollmentOutput.Clear();
+            txtEnrollStudentId.Focus();
+        }
+
+        private void btnBackEnrollment_Click(object sender, EventArgs e)
+        {
+            this.Close();
+        }
+    }
+}
